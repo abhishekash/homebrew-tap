@@ -6,7 +6,7 @@ Install Agenturm with Homebrew:
 brew install abhishekash/tap/agenturm
 ```
 
-The binary formula installs the published Rust 0.3.16 bundle. It supports Apple
+The binary formula installs the published Rust 0.3.17 bundle. It supports Apple
 Silicon Macs running macOS 13 or later and Linux (glibc 2.39+) on x86_64 or aarch64. Intel
 Macs are not supported. The full bundle stays together under Homebrew's
 `libexec`, so the executable can find its plugin host, harnesses, and catalog.
@@ -21,9 +21,7 @@ brew update
 brew upgrade agenturm
 ```
 
-Quit older Agenturm processes before launching 0.3.16. Its first writer open
-builds history indexes and upgrades to schema 28; older versions cannot read
-the upgraded store. Large histories can take longer to open initially.
+Quit older Agenturm processes before launching 0.3.17. The first writer upgrades history to schema 30. The collector builds the session index in the background. Older versions cannot open the upgraded store.
 
 ## Uninstall
 
