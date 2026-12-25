@@ -1,9 +1,9 @@
 class Agenturm < Formula
   desc "Terminal cockpit for AI coding agent sessions"
   homepage "https://www.agenturm.dev"
-  url "https://github.com/abhishekash/agenturm/releases/download/rust-v0.3.30/agenturm-0.3.30-linux-x86_64.tar.gz"
-  version "0.3.30"
-  sha256 "ffe00b442444712b7cb31442f8f524c9995b344fbf47383fe6ee13a8d33fff09"
+  url "https://github.com/abhishekash/agenturm/releases/download/rust-v0.3.32/agenturm-0.3.32-linux-x86_64.tar.gz"
+  version "0.3.32"
+  sha256 "98016b6a5525f2132cb52824cd90495af67cb280974d311ed1f08c4898901388"
   license "MIT"
 
   on_macos do
@@ -11,20 +11,20 @@ class Agenturm < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/abhishekash/agenturm/releases/download/rust-v0.3.30/agenturm-0.3.30-macos-aarch64.tar.gz"
-      sha256 "d52db233e22c0c93c922c776140f812301ce3b85255ea7e7b27ade0541e535e4"
+      url "https://github.com/abhishekash/agenturm/releases/download/rust-v0.3.32/agenturm-0.3.32-macos-aarch64.tar.gz"
+      sha256 "e83917650ee337cb151bb9f52200e4c272d7f0f4e53aa9a74118497b16427424"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/abhishekash/agenturm/releases/download/rust-v0.3.30/agenturm-0.3.30-linux-aarch64.tar.gz"
-      sha256 "c167400faefc6f58b24d51d73712fa48b38b5966836265234f38753f1c39aa09"
+      url "https://github.com/abhishekash/agenturm/releases/download/rust-v0.3.32/agenturm-0.3.32-linux-aarch64.tar.gz"
+      sha256 "9d1f3e62659b543558e05fc55af3b185e2f718a21769f78efffd9ed325f77894"
     end
   end
 
   def install
-    bundle = Dir["agenturm-0.3.30-*"]
+    bundle = Dir["agenturm-0.3.32-*"]
     if bundle.length == 1
       libexec.install bundle.first => "agenturm"
       app = libexec/"agenturm"
@@ -42,7 +42,7 @@ class Agenturm < Formula
   test do
     require "json"
 
-    assert_match "agenturm 0.3.30", shell_output("#{bin}/agenturm --version")
+    assert_match "agenturm 0.3.32", shell_output("#{bin}/agenturm --version")
 
     home = testpath/"home"
     codex = home/".codex/sessions/2026/11/20"
